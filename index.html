@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vitaliy — Front-End Developer</title>
+    <meta
+      name="description"
+      content="Front-End Developer portfolio: responsive landing page, HTML/CSS/JavaScript."
+    />
+    <style>
+      :root {
+        --bg: #0b1220;
+        --card: rgba(255, 255, 255, 0.06);
+        --text: #e6edf7;
+        --muted: rgba(230, 237, 247, 0.75);
+        --line: rgba(255, 255, 255, 0.12);
+        --accent: #7c9cff;
+        --accent2: #69eacb;
+        --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+        --radius: 18px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial,
+          sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(
+            1200px 700px at 15% 10%,
+            rgba(124, 156, 255, 0.25),
+            transparent 55%
+          ),
+          radial-gradient(
+            1000px 600px at 85% 0%,
+            rgba(105, 234, 203, 0.18),
+            transparent 55%
+          ),
+          var(--bg);
+        line-height: 1.5;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 28px 16px 60px;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 6px 22px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        box-shadow: var(--shadow);
+      }
+
+      .brand h1 {
+        font-size: 16px;
+        margin: 0;
+        letter-spacing: 0.2px;
+      }
+
+      nav {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      nav a {
+        padding: 8px 10px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.04);
+        transition:
+          transform 0.15s ease,
+          background 0.15s ease,
+          border-color 0.15s ease;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      nav a:hover {
+        transform: translateY(-1px);
+        background: rgba(255, 255, 255, 0.07);
+        border-color: rgba(255, 255, 255, 0.18);
+        color: var(--text);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 18px;
+        align-items: stretch;
+        margin-top: 8px;
+      }
+
+      @media (max-width: 860px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        nav {
+          justify-content: flex-start;
+        }
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 18px;
+        backdrop-filter: blur(10px);
+      }
+
+      .headline {
+        margin: 0 0 10px;
+        font-size: clamp(22px, 3vw, 34px);
+        line-height: 1.15;
+      }
+
+      .sub {
+        margin: 0 0 16px;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 14px 0 0;
+      }
+
+      .chip {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.04);
+        padding: 8px 12px;
+        border-radius: 999px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .ctaRow {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .btn {
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        padding: 10px 12px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition:
+          transform 0.15s ease,
+          background 0.15s ease,
+          border-color 0.15s ease;
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+        background: rgba(255, 255, 255, 0.09);
+        border-color: rgba(255, 255, 255, 0.22);
+      }
+
+      .btn.primary {
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        border: 0;
+        color: #081018;
+      }
+
+      .btn.primary:hover {
+        filter: brightness(1.05);
+      }
+
+      .small {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 10px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 16px;
+      }
+
+      @media (max-width: 860px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .itemTitle {
+        margin: 0 0 6px;
+        font-size: 14px;
+      }
+
+      .itemText {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .project {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .project .preview {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.04);
+        padding: 14px;
+        min-height: 110px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .messageBox {
+        border: 1px dashed rgba(255, 255, 255, 0.22);
+        border-radius: 12px;
+        padding: 12px;
+        color: var(--muted);
+        background: rgba(0, 0, 0, 0.12);
+        min-height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .messageBox strong {
+        color: var(--text);
+      }
+
+      footer {
+        margin-top: 20px;
+        color: var(--muted);
+        font-size: 12px;
+        text-align: center;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <div class="brand">
+          <div class="avatar" aria-hidden="true"></div>
+          <div>
+            <h1>Vitaliy — Front-End Developer</h1>
+            <div class="small">HTML • CSS • JavaScript</div>
+          </div>
+        </div>
+
+        <nav aria-label="Page navigation">
+          <a href="#services">Services</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <main class="hero">
+        <section class="card" aria-label="Intro">
+          <h2 class="headline">Clean, responsive websites that look modern.</h2>
+          <p class="sub">
+            I build lightweight landing pages and small business websites using
+            HTML, CSS, and JavaScript with a focus on structure, responsiveness,
+            and clarity.
+          </p>
+
+          <div class="ctaRow">
+            <button class="btn primary" id="btnToggle">
+              Demo: toggle message
+            </button>
+            <a class="btn" href="#contact">Contact</a>
+          </div>
+
+          <div class="chips" aria-label="Highlights">
+            <span class="chip">Responsive layout</span>
+            <span class="chip">Clean HTML structure</span>
+            <span class="chip">Modern UI basics</span>
+            <span class="chip">Simple JavaScript</span>
+          </div>
+
+          <p class="small">
+            This page is a small portfolio sample (HTML/CSS/JS) to show layout,
+            styling, and interaction.
+          </p>
+        </section>
+
+        <aside class="card" id="projects" aria-label="Project preview">
+          <h3 class="itemTitle" style="margin-top: 0">
+            Project #1 — Portfolio Landing
+          </h3>
+
+          <div class="project">
+            <div class="preview">
+              <p class="itemText">
+                A responsive one-page layout with navigation, cards, and a small
+                JavaScript interaction.
+              </p>
+
+              <div class="messageBox" role="status" aria-live="polite">
+                <div>
+                  <div class="small">Status</div>
+                  <strong id="message">Original message: ready.</strong>
+                </div>
+                <span class="chip" id="stateChip">State: A</span>
+              </div>
+            </div>
+
+            <div class="grid" style="margin-top: 0">
+              <div class="card" style="box-shadow: none">
+                <h4 class="itemTitle">What it shows</h4>
+                <p class="itemText">Layout, spacing, typography, buttons.</p>
+              </div>
+              <div class="card" style="box-shadow: none">
+                <h4 class="itemTitle">Tech</h4>
+                <p class="itemText">HTML + CSS + vanilla JS.</p>
+              </div>
+              <div class="card" style="box-shadow: none">
+                <h4 class="itemTitle">Next upgrade</h4>
+                <p class="itemText">Add 2 more project cards + links.</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <section class="card" id="services" style="margin-top: 16px">
+        <h3 style="margin: 0 0 10px">Services</h3>
+        <div class="grid" style="margin-top: 0">
+          <div class="card" style="box-shadow: none">
+            <h4 class="itemTitle">Landing page</h4>
+            <p class="itemText">Responsive layout, modern UI, fast loading.</p>
+          </div>
+          <div class="card" style="box-shadow: none">
+            <h4 class="itemTitle">Fix HTML/CSS issues</h4>
+            <p class="itemText">Alignment, responsiveness, styling cleanup.</p>
+          </div>
+          <div class="card" style="box-shadow: none">
+            <h4 class="itemTitle">Small JavaScript tasks</h4>
+            <p class="itemText">
+              UI behavior, DOM updates, simple interactions.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="contact" style="margin-top: 16px">
+        <h3 style="margin: 0 0 10px">Contact</h3>
+        <p class="itemText" style="margin: 0">
+          Fiverr message is the best contact channel for projects and questions.
+        </p>
+      </section>
+
+      <footer>© Vitaliy — Front-End Portfolio Sample</footer>
+    </div>
+
+    <script>
+      // Simple interactive demo (Простой интерактивный демо-элемент)
+      const btn = document.getElementById("btnToggle");
+      const message = document.getElementById("message");
+      const chip = document.getElementById("stateChip");
+
+      let state = false;
+
+      btn.addEventListener("click", () => {
+        state = !state;
+
+        if (state) {
+          message.textContent = "Updated message: interaction works.";
+          chip.textContent = "State: B";
+        } else {
+          message.textContent = "Original message: ready.";
+          chip.textContent = "State: A";
+        }
+      });
+    </script>
+  </body>
+</html>
